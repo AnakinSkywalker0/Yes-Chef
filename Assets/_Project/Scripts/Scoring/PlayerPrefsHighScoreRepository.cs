@@ -7,7 +7,7 @@ namespace YesChef.Scoring
     {
         private const string HighScoreKey = "YesChef.HighScore";
 
-        public int Load() => PlayerPrefs.GetInt(HighScoreKey, 0);
+        public int Load() => PlayerPrefs.HasKey("YesChef.Highscore") ? PlayerPrefs.GetInt("YesChef.Highscore") : 0;
 
         public void Save(int highScore)
         {
