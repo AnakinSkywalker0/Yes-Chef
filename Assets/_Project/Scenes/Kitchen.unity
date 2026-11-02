@@ -30993,7 +30993,7 @@ GameObject:
   - component: {fileID: 1918305445}
   - component: {fileID: 1918305444}
   - component: {fileID: 1918305447}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Fridge_Cheese_B
   m_TagString: Untagged
   m_Icon: {fileID: 0}
