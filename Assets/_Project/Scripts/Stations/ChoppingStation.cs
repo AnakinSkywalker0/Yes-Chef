@@ -64,7 +64,7 @@ namespace YesChef.Stations
         }
 
         // Time.deltaTime is zero while the game is paused, so this freezes for free.
-        private void Update() => Advance(Time.deltaTime);
+        private void Update() => Advance(Time.unscaledDeltaTime);
 
         /// <summary>Advances the chop. Exposed to tests so the rules can be checked without frames.</summary>
         internal void Advance(float deltaTime)
