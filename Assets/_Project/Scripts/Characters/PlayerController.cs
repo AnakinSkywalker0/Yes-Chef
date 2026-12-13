@@ -196,6 +196,15 @@ namespace YesChef.Characters
             SetSelectedStation(best);
         }
 
+        /// <summary>Test hook: places the chef, faces a direction and returns the station it would select.</summary>
+        internal BaseStation SelectFrom(Vector3 position, Vector3 facing)
+        {
+            transform.position = position;
+            _facing = facing;
+            UpdateSelectedStation();
+            return SelectedStation;
+        }
+
         private void SetSelectedStation(BaseStation station)
         {
             if (SelectedStation == station)
