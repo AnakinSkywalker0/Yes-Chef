@@ -34,6 +34,7 @@ namespace YesChef.Characters
         [Tooltip("Bias towards nearer stations when several sit in front of the player.")]
         [SerializeField, Min(0f)] private float _distanceWeight = 0.35f;
         [SerializeField] private LayerMask _stationMask = ~0;
+        [SerializeField] internal bool _targetClosestPoint;
 
         [Header("Hands")]
         [SerializeField] private Transform _ingredientAnchor;
@@ -168,6 +169,7 @@ namespace YesChef.Characters
                 }
 
                 Vector3 toStation = station.InteractionPoint.position - transform.position;
+                if(_targetClosestPoint) toStation = hit.ClosestPoint(origin) - transform.position;
                 toStation.y = 0f;
 
                 float distance = toStation.magnitude;
